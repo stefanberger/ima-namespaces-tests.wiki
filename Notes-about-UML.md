@@ -12,7 +12,6 @@ setfattr: test: Operation not supported
 * `chroot` followed by `unshare -r` (with a user namespace) does not work; also see [here](https://serverfault.com/questions/135599/ubuntu-can-non-root-user-run-process-in-chroot-jail/648637#648637); test cases that set extended attributes on the host and spawn an IMA namespace to test sharing of files between host and namespace do not work in the UML environment because of this (e.g., appraise-2)
 
 * TPM drivers don't work under UML since buses/MMIO is not available: the vTPM related test cases will not work
-* The audit daemon under UML seems to be running but does not append kernel message to the audit log.
 
 Things I haven't tried yet:
 * Can user accounts like 'nobody' work under UML? (e.g., appraise-7)
