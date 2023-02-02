@@ -16,5 +16,5 @@ setfattr: test: Operation not supported
 Things I haven't tried yet:
 * Can user accounts like 'nobody' work under UML? (e.g., appraise-7)
 
-Other notes:
+Other concerns:
 * When renaming a file:  The file pointer in Linux changes and with that the inode as well and also the iint (and if namespace support is compiled in also the ns_status). Therefore, flags **seem** to be reset (they are just all 0) and IMA under UML may therefore behave differently when files are renamed (e.g., host-audit+measure-1).
